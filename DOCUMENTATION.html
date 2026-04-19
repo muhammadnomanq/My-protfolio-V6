@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SmartHire — Complete Documentation</title>
+  <meta name="description" content="Full technical documentation for the Muhammad Portfolio & SmartHire AI Toolkit." />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <style>
+    :root {
+      --bg: #0a0a0a; --bg-soft: #111111; --bg-card: #141414; --bg-hover: #1a1a1a;
+      --accent: #ff2d2d; --accent-soft: #ff4d4d; --accent-glow: rgba(255,45,45,0.35);
+      --ink: #ededed; --ink-muted: #9a9a9a; --ink-dim: #6b6b6b; --line: #262626;
+      --display: 'Fraunces', Georgia, serif; --sans: 'Inter', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+    ::selection { background: var(--accent); color: #000; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--bg-hover); border-radius: 99px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-soft); }
+    code { font-family: var(--mono); font-size: 0.875em; padding: 0.15em 0.45em; border-radius: 5px; background: var(--bg-hover); color: #ffbaba; border: 1px solid var(--line); }
+    pre { font-family: var(--mono); font-size: 13px; line-height: 1.7; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 12px; padding: 22px; overflow-x: auto; color: #d4d4d4; margin: 20px 0; }
+    pre code { background: none; border: none; color: inherit; padding: 0; }
+    h1,h2,h3,h4 { font-family: var(--display); font-weight: 300; letter-spacing: -0.02em; line-height: 1.1; margin: 0; }
+    p { color: var(--ink-muted); line-height: 1.75; margin: 14px 0; }
+    ul,ol { color: var(--ink-muted); line-height: 1.8; padding-left: 20px; }
+    li { margin: 4px 0; }
+    strong { color: var(--ink); font-weight: 600; }
+
+    /* Layout */
+    .layout { display: grid; grid-template-columns: 270px 1fr; min-height: 100vh; }
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } aside { display: none; } }
+
+    /* Sidebar */
+    aside {
+      position: sticky; top: 0; height: 100vh; overflow-y: auto;
+      border-right: 1px solid var(--line); padding: 32px 20px; background: var(--bg-soft);
+      scrollbar-width: thin;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 32px; }
+    .brand-logo { width: 36px; height: 36px; border-radius: 8px; background: var(--accent); display: flex; align-items: center; justify-content: center; }
+    .brand-logo svg { width: 20px; height: 20px; }
+    .brand-text { }
+    .brand-name { font-family: var(--display); font-size: 16px; font-weight: 300; color: var(--ink); }
+    .brand-sub { font-size: 11px; color: var(--ink-dim); font-family: var(--mono); }
+
+    nav .nav-group { margin-bottom: 8px; }
+    nav h5 { font-family: var(--sans); font-size: 10px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--ink-dim); font-weight: 600; margin: 20px 0 6px 10px; }
+    nav a { display: block; color: var(--ink-muted); padding: 6px 12px; border-radius: 8px; font-size: 13.5px; transition: all 0.12s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    nav a:hover { background: var(--bg-hover); color: var(--ink); }
+    nav a.active { background: rgba(255,45,45,0.1); color: var(--accent); font-weight: 500; border-left: 2px solid var(--accent); border-radius: 0 8px 8px 0; padding-left: 16px; margin-left: -4px; }
+    .nav-badge { display: inline-block; font-size: 9px; padding: 1px 5px; border-radius: 4px; background: rgba(255,45,45,0.15); color: var(--accent); font-family: var(--mono); margin-left: 6px; vertical-align: middle; }
+
+    /* Main content */
+    main { padding: 64px 60px 120px; max-width: 980px; }
+    @media (max-width: 900px) { main { padding: 40px 24px 80px; } }
+
+    section { padding-top: 80px; border-top: 1px solid var(--line); margin-top: 80px; }
+    section:first-of-type { border-top: none; margin-top: 0; padding-top: 0; }
+
+    /* Hero */
+    .hero { padding-bottom: 64px; position: relative; overflow: hidden; }
+    .hero::after {
+      content: ''; position: absolute; top: -80px; right: -120px;
+      width: 500px; height: 400px;
+      background: radial-gradient(ellipse, rgba(255,45,45,0.12), transparent 65%);
+      filter: blur(40px); pointer-events: none;
+    }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.22em; color: var(--ink-muted); font-family: var(--sans); }
+    .eyebrow::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--accent); }
+    .hero h1 { font-size: clamp(44px, 6vw, 72px); margin: 16px 0 20px; }
+    .hero h1 em { font-style: italic; background: linear-gradient(135deg, #fff 30%, var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lede { font-size: 17px; color: var(--ink-muted); max-width: 600px; line-height: 1.65; margin-bottom: 32px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 0; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 99px; border: 1px solid var(--line); font-size: 12px; color: var(--ink-muted); font-family: var(--mono); }
+    .badge .dot { width: 6px; height: 6px; border-radius: 99px; background: var(--accent); }
+
+    /* Section headings */
+    h2 { font-size: clamp(28px, 4vw, 42px); margin-bottom: 6px; margin-top: 0; }
+    h2 em { font-style: italic; color: var(--accent); }
+    h3 { font-size: 20px; margin: 32px 0 12px; color: var(--ink); }
+    h4 { font-size: 15px; margin: 24px 0 8px; color: var(--ink); font-family: var(--sans); font-weight: 600; letter-spacing: 0; }
+
+    /* Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 24px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 24px 0; }
+    @media (max-width: 700px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    .card { background: var(--bg-card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+    .card h3 { font-size: 16px; margin: 0 0 8px; color: var(--ink); }
+    .card p { margin: 0; font-size: 13.5px; }
+    .card.new { border-color: rgba(255,45,45,0.3); background: rgba(255,45,45,0.03); }
+    .card.new .card-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); font-family: var(--mono); margin-bottom: 6px; }
+
+    /* Steps */
+    ol.steps { list-style: none; padding: 0; counter-reset: steps; margin: 24px 0; }
+    ol.steps li { counter-increment: steps; display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+    ol.steps li:last-child { border-bottom: none; }
+    ol.steps li::before { content: counter(steps); display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; background: rgba(255,45,45,0.1); color: var(--accent); font-size: 12px; font-weight: 600; font-family: var(--mono); margin-top: 1px; }
+    ol.steps li strong { display: block; color: var(--ink); margin-bottom: 2px; }
+
+    /* Callout */
+    .callout { display: flex; gap: 14px; align-items: flex-start; background: rgba(255,45,45,0.06); border: 1px solid rgba(255,45,45,0.2); border-radius: 12px; padding: 18px 22px; margin: 24px 0; }
+    .callout-icon { font-size: 20px; line-height: 1; flex-shrink: 0; margin-top: 2px; }
+    .callout p { margin: 0; font-size: 14px; }
+    .callout.info { background: rgba(100,160,255,0.05); border-color: rgba(100,160,255,0.2); }
+    .callout.success { background: rgba(52,211,153,0.05); border-color: rgba(52,211,153,0.2); }
+
+    /* Feature list */
+    .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 20px 0; }
+    @media (max-width: 600px) { .features { grid-template-columns: 1fr; } }
+    .feature { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; background: var(--bg-card); border: 1px solid var(--line); border-radius: 10px; font-size: 13.5px; }
+    .feature-icon { color: var(--accent); margin-top: 1px; flex-shrink: 0; }
+    .feature strong { display: block; color: var(--ink); margin-bottom: 2px; }
+    .feature span { color: var(--ink-muted); font-size: 13px; }
+
+    /* File tree */
+    .tree { font-family: var(--mono); font-size: 13px; line-height: 1.9; color: var(--ink-muted); background: var(--bg-soft); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; margin: 20px 0; overflow-x: auto; }
+    .tree .dir { color: var(--ink); }
+    .tree .new-file { color: var(--accent); }
+    .tree .changed { color: #f0c040; }
+
+    /* Change log entry */
+    .change-entry { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .change-entry:last-child { border-bottom: none; }
+    .change-badge { flex-shrink: 0; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 5px; font-size: 11px; font-weight: 600; font-family: var(--mono); }
+    .change-badge.new { background: rgba(52,211,153,0.15); color: #34d399; }
+    .change-badge.fix { background: rgba(251,191,36,0.15); color: #fbbf24; }
+    .change-badge.upd { background: rgba(100,160,255,0.15); color: #60a5fa; }
+    .change-body { flex: 1; }
+    .change-body strong { color: var(--ink); display: block; font-size: 14px; margin-bottom: 3px; }
+    .change-body p { margin: 0; font-size: 13px; }
+
+    /* Env table */
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 13.5px; }
+    th { text-align: left; padding: 10px 14px; background: var(--bg-soft); color: var(--ink-dim); font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600; border-bottom: 1px solid var(--line); }
+    td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    td:first-child { font-family: var(--mono); font-size: 12px; color: #ffbaba; }
+    td.req { color: var(--accent); font-size: 12px; font-family: var(--mono); }
+    td.opt { color: var(--ink-dim); font-size: 12px; font-family: var(--mono); }
+    tr:last-child td { border-bottom: none; }
+
+    footer { margin-top: 100px; padding-top: 32px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: gap; }
+    footer p { font-size: 13px; color: var(--ink-dim); margin: 0; }
+  </style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside>
+    <div class="brand">
+      <div class="brand-logo">
+        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 14V6l6 4.5L16 6v8" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-name">SmartHire</div>
+        <div class="brand-sub">v2.0 · docs</div>
+      </div>
+    </div>
+
+    <nav id="nav">
+      <div class="nav-group">
+        <h5>Overview</h5>
+        <a href="#overview">Introduction</a>
+        <a href="#changelog">Changelog <span class="nav-badge">v2</span></a>
+        <a href="#architecture">Architecture</a>
+        <a href="#file-structure">File Structure</a>
+      </div>
+      <div class="nav-group">
+        <h5>New in v2</h5>
+        <a href="#ribbon">Case Studies Ribbon <span class="nav-badge">new</span></a>
+        <a href="#portfolio-bot">Portfolio Chatbot <span class="nav-badge">new</span></a>
+        <a href="#pdf-fix">PDF Worker Fix <span class="nav-badge">fix</span></a>
+      </div>
+      <div class="nav-group">
+        <h5>SmartHire Tools</h5>
+        <a href="#chatbot">CV Chatbot</a>
+        <a href="#analyzer">CV Analyzer</a>
+        <a href="#presence">Presence Analyzer</a>
+      </div>
+      <div class="nav-group">
+        <h5>APIs</h5>
+        <a href="#api-upload">/api/upload</a>
+        <a href="#api-chat">/api/chat</a>
+        <a href="#api-portfolio-chat">/api/portfolio-chat <span class="nav-badge">new</span></a>
+        <a href="#api-analyze">/api/analyze</a>
+        <a href="#api-presence">/api/presence</a>
+        <a href="#api-contact">/api/contact</a>
+      </div>
+      <div class="nav-group">
+        <h5>Reference</h5>
+        <a href="#env">Environment Variables</a>
+        <a href="#stack">Stack</a>
+        <a href="#setup">Local Setup</a>
+        <a href="#deploy">Deployment</a>
+        <a href="#ethics">Ethics</a>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <main>
+
+    <!-- HERO -->
+    <div class="hero" id="overview">
+      <span class="eyebrow">Documentation v2.0</span>
+      <h1>Muhammad Portfolio<br><em>+ SmartHire</em> Toolkit</h1>
+      <p class="lede">
+        A Next.js 14 portfolio site with three embedded AI tools for evaluating candidates —
+        now updated with an auto-scrolling case study ribbon, a portfolio chatbot, and a reliable PDF parsing pipeline.
+      </p>
+      <div class="badges">
+        <span class="badge"><span class="dot"></span>Next.js 14 App Router</span>
+        <span class="badge"><span class="dot"></span>OpenAI GPT-4o-mini</span>
+        <span class="badge"><span class="dot"></span>Tailwind CSS</span>
+        <span class="badge"><span class="dot"></span>TypeScript</span>
+        <span class="badge"><span class="dot"></span>Framer Motion</span>
+        <span class="badge"><span class="dot"></span>pdfjs-dist (server)</span>
+      </div>
+    </div>
+
+    <!-- CHANGELOG -->
+    <section id="changelog">
+      <span class="eyebrow">What's new</span>
+      <h2>Changelog — <em>v2.0</em></h2>
+      <p>All changes in this release are documented below with their motivation and the exact files modified.</p>
+
+      <div style="margin-top:28px">
+        <div class="change-entry">
+          <span class="change-badge new">NEW</span>
+          <div class="change-body">
+            <strong>Auto-scrolling Case Studies Ribbon</strong>
+            <p>Case studies now scroll continuously from right to left in an infinite ribbon. Cards pause on hover. Clicking any card opens the full modal as before. <strong>File:</strong> <code>components/sections/CaseStudies.tsx</code></p>
+          </div>
+        </div>
+        <div class="change-entry">
+          <span class="change-badge new">NEW</span>
+          <div class="change-body">
+            <strong>Portfolio Chatbot (floating bot icon)</strong>
+            <p>A persistent chat bubble appears on every page. It opens a slide-in chat panel powered by a dedicated API route. The bot speaks on Muhammad's behalf using baked-in CV knowledge — no PDF upload required. <strong>Files:</strong> <code>components/PortfolioChatBot.tsx</code>, <code>app/api/portfolio-chat/route.ts</code>, <code>app/layout.tsx</code></p>
+          </div>
+        </div>
+        <div class="change-entry">
+          <span class="change-badge fix">FIX</span>
+          <div class="change-body">
+            <strong>PDF Worker Error Resolved</strong>
+            <p>The error <em>"No GlobalWorkerOptions.workerSrc specified"</em> was caused by pdfjs-dist expecting a worker path. Fixed by explicitly disabling worker mode before calling <code>getDocument()</code> and aliasing the module to <code>false</code> in the client bundle. <strong>Files:</strong> <code>lib/pdf.ts</code>, <code>next.config.js</code></p>
+          </div>
+        </div>
+        <div class="change-entry">
+          <span class="change-badge upd">UPD</span>
+          <div class="change-body">
+            <strong>Layout Updated</strong>
+            <p>Root layout now imports and renders <code>PortfolioChatBot</code> so the chat bubble is present on all routes without any per-page changes. <strong>File:</strong> <code>app/layout.tsx</code></p>
+          </div>
+        </div>
+        <div class="change-entry">
+          <span class="change-badge upd">UPD</span>
+          <div class="change-body">
+            <strong>Documentation Overhauled</strong>
+            <p>This file — full rewrite covering all v2 features, every API endpoint, environment variables table, and deployment guide.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE -->
+    <section id="architecture">
+      <span class="eyebrow">System design</span>
+      <h2>Architecture <em>overview</em></h2>
+      <p>The app is a single Next.js project. All AI calls happen in server-side Route Handlers — the OpenAI key never reaches the browser. The PDF parser runs entirely on the server using the pdfjs-dist legacy Node build.</p>
+
+      <div class="grid-2" style="margin-top:28px">
+        <div class="card">
+          <h3>Portfolio Layer</h3>
+          <p>Static React components (Hero, About, CaseStudies, WorkGallery, Contact). No server state. The new <strong>PortfolioChatBot</strong> widget lives here and calls <code>/api/portfolio-chat</code>.</p>
+        </div>
+        <div class="card">
+          <h3>SmartHire Tools</h3>
+          <p>Three interactive AI tools under <code>/smarthire</code>. Each tool is a client component that POSTs to a Route Handler. All session state is kept in memory with a 1-hour TTL.</p>
+        </div>
+        <div class="card">
+          <h3>RAG Pipeline</h3>
+          <p>Upload → extract text (pdfjs) → chunk (220 words / 40 overlap) → embed (text-embedding-3-small) → store in in-memory vector store → retrieve top-4 at query time → generate with gpt-4o-mini.</p>
+        </div>
+        <div class="card">
+          <h3>No Database Required</h3>
+          <p>Vector store is an in-process JS object. This means zero infrastructure to spin up, but sessions don't survive server restarts. Swap to Pinecone/Qdrant for persistence.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILE STRUCTURE -->
+    <section id="file-structure">
+      <span class="eyebrow">Project layout</span>
+      <h2>File <em>structure</em></h2>
+      <p>Files highlighted in <span style="color:var(--accent)">red</span> are new or modified in v2.</p>
+
+      <div class="tree">
+        <span class="dir">smarthire/</span><br>
+        ├── <span class="dir">app/</span><br>
+        │   ├── <span class="changed">layout.tsx</span>              <span style="color:var(--ink-dim)">← +PortfolioChatBot import</span><br>
+        │   ├── page.tsx<br>
+        │   ├── ethics/page.tsx<br>
+        │   ├── <span class="dir">api/</span><br>
+        │   │   ├── upload/route.ts<br>
+        │   │   ├── chat/route.ts<br>
+        │   │   ├── <span class="new-file">portfolio-chat/route.ts</span>  <span style="color:var(--ink-dim)">← NEW</span><br>
+        │   │   ├── analyze/route.ts<br>
+        │   │   ├── presence/route.ts<br>
+        │   │   └── contact/route.ts<br>
+        │   └── <span class="dir">smarthire/</span><br>
+        │       ├── page.tsx<br>
+        │       ├── chatbot/page.tsx<br>
+        │       ├── analyzer/page.tsx<br>
+        │       └── presence/page.tsx<br>
+        ├── <span class="dir">components/</span><br>
+        │   ├── <span class="new-file">PortfolioChatBot.tsx</span>         <span style="color:var(--ink-dim)">← NEW</span><br>
+        │   ├── <span class="dir">sections/</span><br>
+        │   │   ├── <span class="changed">CaseStudies.tsx</span>          <span style="color:var(--ink-dim)">← ribbon rewrite</span><br>
+        │   │   ├── Hero.tsx<br>
+        │   │   ├── About.tsx<br>
+        │   │   ├── WorkGallery.tsx<br>
+        │   │   ├── Contact.tsx<br>
+        │   │   ├── Navbar.tsx<br>
+        │   │   ├── Footer.tsx<br>
+        │   │   └── SmartHirePreview.tsx<br>
+        │   ├── <span class="dir">smarthire/</span><br>
+        │   │   └── PdfUploader.tsx<br>
+        │   └── <span class="dir">ui/</span><br>
+        │       ├── Modal.tsx<br>
+        │       ├── SectionHeader.tsx<br>
+        │       ├── Aurora.tsx<br>
+        │       └── Button.tsx<br>
+        ├── <span class="dir">lib/</span><br>
+        │   ├── <span class="changed">pdf.ts</span>                       <span style="color:var(--ink-dim)">← worker fix</span><br>
+        │   ├── openai.ts<br>
+        │   ├── prompts.ts<br>
+        │   ├── content.ts<br>
+        │   ├── chunk.ts<br>
+        │   ├── vectorstore.ts<br>
+        │   ├── github.ts<br>
+        │   └── utils.ts<br>
+        ├── styles/globals.css<br>
+        ├── <span class="changed">next.config.js</span>                   <span style="color:var(--ink-dim)">← client bundle alias fix</span><br>
+        ├── tailwind.config.js<br>
+        ├── tsconfig.json<br>
+        ├── package.json<br>
+        ├── .env.example<br>
+        ├── README.md<br>
+        └── <span class="changed">DOCUMENTATION.html</span>               <span style="color:var(--ink-dim)">← this file</span>
+      </div>
+    </section>
+
+    <!-- RIBBON -->
+    <section id="ribbon">
+      <span class="eyebrow">New · v2</span>
+      <h2>Case Studies <em>Ribbon</em></h2>
+
+      <div class="callout success">
+        <span class="callout-icon">✨</span>
+        <p><strong>What changed:</strong> Case studies were previously displayed in a static 2-column grid. They now scroll automatically in a horizontal ribbon from right to left at a uniform speed. Hover pauses the ribbon. Clicking any card still opens the full modal.</p>
+      </div>
+
+      <h3>How it works</h3>
+      <p>The ribbon uses <code>requestAnimationFrame</code> for smooth, GPU-composited scrolling — no CSS animations that could stutter or loop incorrectly. The card array is doubled (<code>[...CASE_STUDIES, ...CASE_STUDIES]</code>) so that when the first set scrolls off screen, the position resets to zero and the loop is seamless.</p>
+
+      <pre><code>// Simplified ribbon logic (CaseStudies.tsx)
+const posRef = useRef(0);
+const SPEED = 0.6; // px per animation frame
+
+function tick() {
+  if (!isPausedRef.current) {
+    posRef.current += SPEED;
+    const half = track.scrollWidth / 2; // one set width
+    if (posRef.current >= half) posRef.current = 0; // seamless reset
+    track.style.transform = `translateX(-${posRef.current}px)`;
+  }
+  requestAnimationFrame(tick);
+}</code></pre>
+
+      <h3>User interactions</h3>
+      <div class="features">
+        <div class="feature">
+          <span class="feature-icon">⏸</span>
+          <div><strong>Hover to pause</strong><span>Mouse entering the ribbon container sets <code>isPausedRef.current = true</code>.</span></div>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">▶</span>
+          <div><strong>Auto-resumes</strong><span>Mouse leaving the container immediately resumes scrolling from current position.</span></div>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">🖱️</span>
+          <div><strong>Click for detail</strong><span>Each card button opens the full modal with body copy, metrics, and tech stack.</span></div>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">🎭</span>
+          <div><strong>Fade masks</strong><span>Left and right edges have gradient fade-outs (<code>bg-gradient-to-r from-[#0a0a0a]</code>) so cards appear to emerge from darkness.</span></div>
+        </div>
+      </div>
+
+      <h3>Customising scroll speed</h3>
+      <p>Change the <code>SPEED</code> constant in <code>components/sections/CaseStudies.tsx</code>. Default is <code>0.6</code> px per frame (~36 px/s at 60fps). Higher = faster.</p>
+      <pre><code>const SPEED = 0.6; // increase to 1.0 for faster, 0.3 for slower</code></pre>
+    </section>
+
+    <!-- PORTFOLIO BOT -->
+    <section id="portfolio-bot">
+      <span class="eyebrow">New · v2</span>
+      <h2>Portfolio <em>Chatbot</em></h2>
+
+      <div class="callout success">
+        <span class="callout-icon">🤖</span>
+        <p><strong>What it does:</strong> A floating chat bubble (bottom-right corner) appears on every page. Clicking it opens a slide-in panel where visitors can ask questions about Muhammad's skills, projects, and availability. The bot replies on his behalf using a comprehensive system prompt — no PDF upload required.</p>
+      </div>
+
+      <h3>Component: PortfolioChatBot.tsx</h3>
+      <p>Pure client component. Manages its own state (messages, open/closed, loading). The chat panel slides in from the right using Tailwind <code>translate-y</code> + <code>opacity</code> transitions.</p>
+
+      <h4>Key UX decisions</h4>
+      <div class="features">
+        <div class="feature">
+          <span class="feature-icon">🔔</span>
+          <div><strong>Unread badge</strong><span>After 4 seconds, an animated green dot appears on the icon if the chat hasn't been opened yet — a gentle nudge.</span></div>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">💬</span>
+          <div><strong>Quick suggestions</strong><span>Four one-click question buttons appear when the conversation is short (≤ 2 messages). They disappear once the conversation is underway.</span></div>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">⌨️</span>
+          <div><strong>Typing indicator</strong><span>Three bouncing dots appear while the API is responding, using staggered <code>animation-delay</code> CSS animations.</span></div>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">📜</span>
+          <div><strong>Auto-scroll</strong><span>The message list scrolls to the latest message after each response using a <code>ref</code> + <code>scrollIntoView</code>.</span></div>
+        </div>
+      </div>
+
+      <h3>API route: /api/portfolio-chat</h3>
+      <p>Accepts <code>POST</code> with <code>{"messages": [{role, content}]}</code>. Passes the last 10 turns + a detailed system prompt to <code>gpt-4o-mini</code>. Returns <code>{"reply": "..."}</code>.</p>
+
+      <pre><code>// Request
+POST /api/portfolio-chat
+Content-Type: application/json
+
+{
+  "messages": [
+    { "role": "user", "content": "What tech does Muhammad work with?" }
+  ]
+}
+
+// Response
+{
+  "reply": "Muhammad specialises in Google Sheets automation, Apps Script, and AI-powered tooling built on GPT-4 and RAG pipelines. He's shipped 30+ systems across finance, e-commerce, and hiring workflows."
+}</code></pre>
+
+      <h3>System prompt highlights</h3>
+      <p>The full prompt is in <code>app/api/portfolio-chat/route.ts</code>. Key sections:</p>
+      <ul>
+        <li>Owner profile: role, location, availability, headline stats</li>
+        <li>All 7 case studies with specific metrics</li>
+        <li>Services offered and engagement models</li>
+        <li>Tone guidelines — warm but professional, evidence-based not salesy</li>
+        <li>Fallback instruction — direct to Contact form for pricing or unknowns</li>
+      </ul>
+
+      <div class="callout info">
+        <span class="callout-icon">📝</span>
+        <p><strong>Personalise it:</strong> Edit the <code>PORTFOLIO_SYSTEM</code> constant in <code>app/api/portfolio-chat/route.ts</code> to update the owner's name, projects, skills, or availability. No other code changes needed.</p>
+      </div>
+    </section>
+
+    <!-- PDF FIX -->
+    <section id="pdf-fix">
+      <span class="eyebrow">Bug fix · v2</span>
+      <h2>PDF Worker <em>Error Fix</em></h2>
+
+      <div class="callout">
+        <span class="callout-icon">⚠️</span>
+        <p><strong>Original error:</strong> <code>Setting up fake worker failed: "No GlobalWorkerOptions.workerSrc specified."</code> — appeared on every PDF upload attempt.</p>
+      </div>
+
+      <h3>Root cause</h3>
+      <p>pdfjs-dist defaults to a Web Worker architecture. In a Node.js/server environment there is no Worker API, so the library falls back to a "fake worker" — but only if <code>GlobalWorkerOptions.workerSrc</code> is set to an empty string <strong>before</strong> the loading task is created.</p>
+      <p>The original code set <code>workerSrc = ''</code> too late (after the <code>getDocument()</code> call was prepared), and the Next.js client bundle also tried to resolve the pdfjs module which triggered the browser-side worker lookup.</p>
+
+      <h3>Fix 1 — lib/pdf.ts</h3>
+      <pre><code>// Set workerSrc BEFORE getDocument(), add isNodeJS flag
+if (pdfjs.GlobalWorkerOptions) {
+  pdfjs.GlobalWorkerOptions.workerSrc = '';
+}
+
+const loadingTask = pdfjs.getDocument({
+  data: new Uint8Array(buffer),
+  disableFontFace: true,
+  useSystemFonts: false,
+  isEvalSupported: false,
+  useWorkerFetch: false,  // ← added
+  isNodeJS: true,          // ← added
+});</code></pre>
+
+      <h3>Fix 2 — next.config.js</h3>
+      <pre><code>webpack: (config, { isServer }) => {
+  config.resolve.alias.canvas = false;
+
+  if (!isServer) {
+    // Never bundle the pdfjs legacy build on the client
+    config.resolve.alias['pdfjs-dist/legacy/build/pdf.mjs'] = false;
+  }
+
+  return config;
+}</code></pre>
+      <p>Aliasing the module to <code>false</code> on the client-side build means the browser never tries to load or initialise pdfjs at all, eliminating the worker error entirely. PDF processing stays server-only where it belongs.</p>
+    </section>
+
+    <!-- CV CHATBOT -->
+    <section id="chatbot">
+      <span class="eyebrow">SmartHire · Tool 01</span>
+      <h2>CV <em>Chatbot</em></h2>
+      <p>Upload any CV as a PDF. Ask questions in plain English. The model answers using only text extracted from that specific document — it never guesses or uses outside knowledge.</p>
+
+      <h3>Upload → Ask flow</h3>
+      <ol class="steps">
+        <li><strong>Drop a PDF</strong>User drags or selects a PDF (max 8 MB) in <code>PdfUploader.tsx</code>.</li>
+        <li><strong>POST /api/upload</strong>Multipart form data is received. <code>lib/pdf.ts</code> extracts all text server-side.</li>
+        <li><strong>Chunk + Embed</strong><code>chunkText</code> splits into ~220-word chunks with 40-word overlap. All chunks are embedded in one batch via <code>text-embedding-3-small</code>.</li>
+        <li><strong>Store</strong>Vectors stored in-memory under a fresh <code>sessionId</code> (UUID). TTL: 1 hour.</li>
+        <li><strong>Ask a question</strong>User types a question. Client POSTs to <code>/api/chat</code> with <code>sessionId</code> + <code>question</code>.</li>
+        <li><strong>Retrieve</strong>Question is embedded. Top-4 chunks retrieved by cosine similarity from the session store.</li>
+        <li><strong>Generate</strong>Retrieved chunks + question sent to <code>gpt-4o-mini</code> with the strict zero-hallucination system prompt.</li>
+        <li><strong>Show answer</strong>User sees the reply. Source chunks are expandable for citation transparency.</li>
+      </ol>
+    </section>
+
+    <!-- ANALYZER -->
+    <section id="analyzer">
+      <span class="eyebrow">SmartHire · Tool 02</span>
+      <h2>CV <em>Analyzer</em></h2>
+      <p>Paste a CV (or reuse an uploaded one) alongside a job description. Get a structured JSON report in ~10 seconds.</p>
+
+      <h3>Output schema</h3>
+      <pre><code>{
+  "fit_score": 78,
+  "verdict": "strong" | "moderate" | "weak",
+  "summary": "Evidence-based 2–3 sentence summary.",
+  "strengths": ["…"],
+  "weaknesses": ["…"],
+  "skills_gap": ["Kubernetes", "Terraform"],
+  "ats_keyword_match": [
+    { "keyword": "Python", "present": true, "where": "Experience" },
+    { "keyword": "AWS",    "present": false, "where": null }
+  ],
+  "keyword_coverage_percent": 72,
+  "suggestions": ["Quantify the cost savings in role #2.", "…"]
+}</code></pre>
+
+      <h4>Scoring rubric (baked into system prompt)</h4>
+      <ul>
+        <li>~40% — coverage of must-have skills</li>
+        <li>~35% — relevant experience depth &amp; recency</li>
+        <li>~15% — ATS keyword alignment</li>
+        <li>~10% — soft signals: seniority, domain match</li>
+      </ul>
+    </section>
+
+    <!-- PRESENCE -->
+    <section id="presence">
+      <span class="eyebrow">SmartHire · Tool 03</span>
+      <h2>Presence <em>Analyzer</em></h2>
+      <p>Enter a GitHub username + upload/paste a CV. Optionally add LinkedIn text. The tool fetches public GitHub data and compares it against the candidate's claims.</p>
+
+      <h3>GitHub data fetched</h3>
+      <ul>
+        <li><code>GET /users/:username</code> — profile, public repos count, followers, account age</li>
+        <li><code>GET /users/:username/repos?sort=pushed&per_page=30</code> — recent repo activity, languages, topics, stars, forks</li>
+      </ul>
+
+      <h3>Report sections</h3>
+      <div class="grid-2">
+        <div class="card"><h3>Corroborations</h3><p>Claims supported across CV + GitHub (e.g. "Python engineer" with active Python repos).</p></div>
+        <div class="card"><h3>Contradictions</h3><p>Claims in one source not evidenced in the other — flagged without attacking the candidate.</p></div>
+        <div class="card"><h3>Skills confirmed</h3><p>Languages and topics actually observed in repo activity.</p></div>
+        <div class="card"><h3>Fair caveats</h3><p>Private work, closed-source employers, and career breaks are all noted as legitimate explanations for GitHub silence.</p></div>
+      </div>
+    </section>
+
+    <!-- API REFERENCE -->
+    <section id="api-upload">
+      <span class="eyebrow">API Reference</span>
+      <h2>API <em>Endpoints</em></h2>
+
+      <h3>/api/upload — POST</h3>
+      <p>Accepts a PDF via multipart form data. Returns a session ID and metadata.</p>
+      <pre><code>// Request: multipart/form-data
+//   file: File (PDF, max 8 MB)
+
+// Response 200
+{
+  "sessionId": "a3d2f1e0-…",
+  "chunks":    42,
+  "textLength": 12480,
+  "preview":   "John Smith — Software Engineer…",
+  "fullText":  "…"  // full extracted text, reused by Analyzer/Presence
+}</code></pre>
+    </section>
+
+    <section id="api-chat" style="padding-top:40px; margin-top:40px; border-top:1px dashed var(--line)">
+      <h3>/api/chat — POST</h3>
+      <p>RAG-powered answer from the uploaded CV.</p>
+      <pre><code>// Request
+{ "sessionId": "a3d2f1e0-…", "question": "What is their highest qualification?" }
+
+// Response 200
+{
+  "answer":  "The CV lists a BSc Computer Science from…",
+  "sources": [{ "rank": 1, "preview": "…BSc Computer Science, University of…" }]
+}
+
+// Response 404 — session expired or not found
+{ "error": "CV session not found — please upload again." }</code></pre>
+    </section>
+
+    <section id="api-portfolio-chat" style="padding-top:40px; margin-top:40px; border-top:1px dashed var(--line)">
+      <h3>/api/portfolio-chat — POST <span class="nav-badge" style="font-size:11px">NEW</span></h3>
+      <p>Stateless chatbot that speaks on behalf of the portfolio owner. No session or upload required.</p>
+      <pre><code>// Request
+{
+  "messages": [
+    { "role": "user", "content": "What kind of projects has Muhammad built?" }
+  ]
+}
+
+// Response 200
+{
+  "reply": "Muhammad has shipped 30+ automation systems across finance, e-commerce, and hiring…"
+}</code></pre>
+      <p>The route keeps the last 10 messages for context window management. Beyond 10 turns, older turns are dropped (oldest-first).</p>
+    </section>
+
+    <section id="api-analyze" style="padding-top:40px; margin-top:40px; border-top:1px dashed var(--line)">
+      <h3>/api/analyze — POST</h3>
+      <pre><code>// Request
+{ "cvText": "…", "jobDescription": "…" }
+
+// Response 200 — see CV Analyzer schema above</code></pre>
+    </section>
+
+    <section id="api-presence" style="padding-top:40px; margin-top:40px; border-top:1px dashed var(--line)">
+      <h3>/api/presence — POST</h3>
+      <pre><code>// Request
+{ "githubUsername": "johndoe", "cvText": "…", "linkedinText": "…" }
+
+// Response 200
+{
+  "consistency_score": 82,
+  "summary": "…",
+  "corroborations": […],
+  "contradictions": […],
+  …
+}</code></pre>
+    </section>
+
+    <section id="api-contact" style="padding-top:40px; margin-top:40px; border-top:1px dashed var(--line)">
+      <h3>/api/contact — POST</h3>
+      <pre><code>// Request
+{ "name": "…", "email": "…", "company": "…", "message": "…" }
+
+// Response 200
+{ "ok": true }
+
+// Forwards the message to NEXT_PUBLIC_CONTACT_ENDPOINT (Google Apps Script webhook)</code></pre>
+    </section>
+
+    <!-- ENV VARS -->
+    <section id="env">
+      <span class="eyebrow">Configuration</span>
+      <h2>Environment <em>Variables</em></h2>
+      <p>Copy <code>.env.example</code> to <code>.env.local</code> and fill in your values. Only <code>OPENAI_API_KEY</code> is required.</p>
+
+      <table>
+        <thead>
+          <tr><th>Variable</th><th>Required</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>OPENAI_API_KEY</td>
+            <td class="req">required</td>
+            <td>Your OpenAI secret key. Used by all three AI tools and the new portfolio chatbot.</td>
+          </tr>
+          <tr>
+            <td>OPENAI_CHAT_MODEL</td>
+            <td class="opt">optional</td>
+            <td>Defaults to <code>gpt-4o-mini</code>. Set to <code>gpt-4o</code> for higher quality at higher cost.</td>
+          </tr>
+          <tr>
+            <td>OPENAI_EMBED_MODEL</td>
+            <td class="opt">optional</td>
+            <td>Defaults to <code>text-embedding-3-small</code>.</td>
+          </tr>
+          <tr>
+            <td>GITHUB_TOKEN</td>
+            <td class="opt">optional</td>
+            <td>GitHub personal access token. Optional but raises API rate limit from 60 to 5,000 req/hr.</td>
+          </tr>
+          <tr>
+            <td>NEXT_PUBLIC_CONTACT_ENDPOINT</td>
+            <td class="opt">optional</td>
+            <td>Google Apps Script web app URL for contact form submissions.</td>
+          </tr>
+          <tr>
+            <td>NEXT_PUBLIC_OWNER_NAME</td>
+            <td class="opt">optional</td>
+            <td>Display name used in the portfolio. Defaults to <code>Muhammad</code>.</td>
+          </tr>
+          <tr>
+            <td>NEXT_PUBLIC_SITE_URL</td>
+            <td class="opt">optional</td>
+            <td>Full URL of the deployed site. Used for OpenGraph metadata.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- STACK -->
+    <section id="stack">
+      <span class="eyebrow">Dependencies</span>
+      <h2>Stack, <em>justified</em></h2>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Next.js 14</h3>
+          <p>App Router + Route Handlers. All AI and PDF work runs server-side. Zero config required to deploy on Vercel.</p>
+        </div>
+        <div class="card">
+          <h3>OpenAI SDK</h3>
+          <p><code>gpt-4o-mini</code> for generation (~0.03¢/question), <code>text-embedding-3-small</code> for RAG. One API key covers all four AI features.</p>
+        </div>
+        <div class="card">
+          <h3>pdfjs-dist (legacy)</h3>
+          <p>Server-side only. Legacy Node build means no DOM, no canvas, no worker. Extracts text in under a second for most CVs.</p>
+        </div>
+        <div class="card">
+          <h3>Framer Motion</h3>
+          <p>Staggered page load animations, modal transitions, and whileInView section reveals.</p>
+        </div>
+        <div class="card">
+          <h3>Tailwind CSS</h3>
+          <p>Custom black/red design system via <code>tailwind.config.js</code>. All tokens are CSS custom properties for consistency.</p>
+        </div>
+        <div class="card">
+          <h3>In-memory vector store</h3>
+          <p>~50 lines in <code>lib/vectorstore.ts</code>. Session-keyed Map with 1-hour TTL. Swap to Pinecone for multi-server persistence.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCAL SETUP -->
+    <section id="setup">
+      <span class="eyebrow">Getting started</span>
+      <h2>Run it <em>locally</em></h2>
+
+      <ol class="steps">
+        <li><strong>Prerequisites</strong>Node.js 18+ and npm. No Docker, no database, no external services required.</li>
+        <li><strong>Unzip / Clone</strong>Place the project folder anywhere. <code>cd smarthire</code></li>
+        <li><strong>Install dependencies</strong><code>npm install</code></li>
+        <li><strong>Configure environment</strong><code>cp .env.example .env.local</code> then open <code>.env.local</code> and paste your <code>OPENAI_API_KEY</code>.</li>
+        <li><strong>Start dev server</strong><code>npm run dev</code> — visit <a href="http://localhost:3000">http://localhost:3000</a></li>
+        <li><strong>Test the chatbot</strong>Click the red chat bubble bottom-right. Ask "What projects has Muhammad built?"</li>
+        <li><strong>Test PDF upload</strong>Go to <code>/smarthire/chatbot</code>, upload any PDF CV, ask a question.</li>
+        <li><strong>Production build</strong><code>npm run build &amp;&amp; npm start</code> — confirm it compiles cleanly before deploying.</li>
+      </ol>
+
+      <div class="callout">
+        <span class="callout-icon">⚡</span>
+        <p><strong>Only one key needed.</strong> <code>OPENAI_API_KEY</code> is the only required environment variable. All four AI features (portfolio chatbot, CV chatbot, CV analyzer, presence analyzer) work with just this key.</p>
+      </div>
+    </section>
+
+    <!-- DEPLOY -->
+    <section id="deploy">
+      <span class="eyebrow">Production</span>
+      <h2>Deploy to <em>Vercel</em></h2>
+
+      <ol class="steps">
+        <li><strong>Push to GitHub</strong>Create a new repo on GitHub and push: <code>git init &amp;&amp; git add . &amp;&amp; git push -u origin main</code></li>
+        <li><strong>Import to Vercel</strong>Visit <a href="https://vercel.com/new" target="_blank">vercel.com/new</a>, connect your GitHub account, and import the repo.</li>
+        <li><strong>Set environment variables</strong>In the Vercel project settings → Environment Variables, add <code>OPENAI_API_KEY</code> and any optional vars.</li>
+        <li><strong>Deploy</strong>Click Deploy. The build takes ~2 minutes. You get a live <code>.vercel.app</code> URL immediately.</li>
+        <li><strong>Custom domain (optional)</strong>Settings → Domains → add your domain → update DNS CNAME as shown.</li>
+      </ol>
+
+      <div class="callout info">
+        <span class="callout-icon">📦</span>
+        <p><strong>Serverless memory note:</strong> The in-memory vector store does not persist across serverless function cold starts. For production use with many simultaneous users, consider swapping <code>lib/vectorstore.ts</code> for a Pinecone or Upstash Vector integration.</p>
+      </div>
+    </section>
+
+    <!-- ETHICS -->
+    <section id="ethics">
+      <span class="eyebrow">Responsible AI</span>
+      <h2>Ethics &amp; <em>Fair Use</em></h2>
+
+      <div class="features">
+        <div class="feature">
+          <span class="feature-icon">🚫</span>
+          <div><strong>No scraping</strong><span>Only user-supplied CV data and public GitHub profiles. No LinkedIn scraping.</span></div>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">⏱</span>
+          <div><strong>Session-only storage</strong><span>1-hour TTL in-memory. No database. No file system writes.</span></div>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">⚖️</span>
+          <div><strong>Bias-aware scoring</strong><span>Scores are decision support tools, not decision makers. The Ethics page explains this to all users.</span></div>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">🔒</span>
+          <div><strong>GDPR-friendly default</strong><span>No persistence by default means minimal data retention obligations.</span></div>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">👤</span>
+          <div><strong>Human in the loop</strong><span>The UI explicitly warns against using AI output as a sole rejection criterion.</span></div>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">📎</span>
+          <div><strong>Explainable answers</strong><span>Every CV chatbot answer shows the source chunks it drew from. No black-box outputs.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>© <span id="year"></span> Muhammad · SmartHire Portfolio v2.0 · Built with Next.js 14, Tailwind CSS &amp; OpenAI</p>
+      <p style="font-family:var(--mono);font-size:11px;color:var(--ink-dim)">DOCUMENTATION.html</p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Active sidebar link tracking
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const navLinks = document.querySelectorAll('#nav a');
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          const id = e.target.id;
+          navLinks.forEach((a) => {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    },
+    { rootMargin: '-20% 0px -70% 0px' }
+  );
+  sections.forEach((s) => s.id && observer.observe(s));
+</script>
+</body>
+</html>
